@@ -1,33 +1,50 @@
-No se obtuvo un .gz con datos en 300s tras 167 responses.
-Últimos estados del endpoint snapshot:
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-200 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-200 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-308 https://app.meltwater.com/a/shareable-reports/?report_id=THA8FbMECFfxW2rwA34AqMP4&interaction=true&tab=0&snapshot_token=
-200 https://app.meltwater.com/a/shareable-reports?report_id=THA8FbMECFfxW2rwA34AqMP4&interaction=true&tab=0&snapshot_token=W
-502 persistente = Meltwater bloquea la IP de salida (datacenter). Correr en self-hosted runner (IP residencial) o con PROXY_URL residencial.
+<urlopen error [Errno 104] Connection reset by peer>
 
 Traceback (most recent call last):
-  File "/home/runner/work/TEMAS-PY-capture-data/TEMAS-PY-capture-data/capture_meltwater.py", line 291, in main
-    gz_url, data = await capture_gz_url()
-                   ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TEMAS-PY-capture-data/TEMAS-PY-capture-data/capture_meltwater.py", line 245, in capture_gz_url
-    raise RuntimeError(
-RuntimeError: No se obtuvo un .gz con datos en 300s tras 167 responses.
-Últimos estados del endpoint snapshot:
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-404 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-200 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-200 https://app.meltwater.com/report/public/THA8FbMECFfxW2rwA34AqMP4/snapshot
-308 https://app.meltwater.com/a/shareable-reports/?report_id=THA8FbMECFfxW2rwA34AqMP4&interaction=true&tab=0&snapshot_token=
-200 https://app.meltwater.com/a/shareable-reports?report_id=THA8FbMECFfxW2rwA34AqMP4&interaction=true&tab=0&snapshot_token=W
-502 persistente = Meltwater bloquea la IP de salida (datacenter). Correr en self-hosted runner (IP residencial) o con PROXY_URL residencial.
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1361, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1351, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1397, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1346, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1145, in _send_output
+    self.send(chunk)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1067, in send
+    self.sock.sendall(data)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/ssl.py", line 1286, in sendall
+    v = self.send(byte_view[count:])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/ssl.py", line 1255, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/TEMAS-PY-capture-data/TEMAS-PY-capture-data/capture_meltwater.py", line 292, in main
+    status = post_to_worker(data)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TEMAS-PY-capture-data/TEMAS-PY-capture-data/capture_meltwater.py", line 274, in post_to_worker
+    with urllib.request.urlopen(req, timeout=120) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1404, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1364, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 104] Connection reset by peer>
