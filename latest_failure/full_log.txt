@@ -5,8 +5,8 @@
   Post-reload: Generating
 → Esperando .gz (hasta 300s, sin recargas agresivas)...
 ✓ URL .gz detectada
-  señal=828425  size=8670200B
-✓ Snapshot CON datos (señal=828425).
+  señal=744804  size=8454831B
+✓ Snapshot CON datos (señal=744804).
 → POST directo al worker /ingest ...
 
 ✗ ERROR: <urlopen error [Errno 104] Connection reset by peer>
